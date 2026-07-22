@@ -1,0 +1,78 @@
+{
+  "app": {
+    "name": "Audit CV",
+    "tagline": "tu radar de candidatos ✦"
+  },
+  "nav": {
+    "newJob": "Descripción de puesto",
+    "activeJobs": "Puestos activos",
+    "promising": "Prometedores",
+    "noJobsYet": "Sin puestos todavía 🌱",
+    "noPromisingYet": "Ningún prometedor aún ⭐"
+  },
+  "panel": {
+    "candidatesAnalyzed": "candidatos analizados",
+    "candidateCount": "{count} candidato | {count} candidatos",
+    "sortedByScore": "por puntuación",
+    "noCandidates": "Sin candidatos todavía",
+    "filter": "Filtrar",
+    "analyzeCv": "Analizar CV",
+    "analyzing": "Analizando CV…",
+    "analyzingNew": "Analizando nuevo CV…",
+    "emptyStateTitle": "Aún no hay ningún puesto activo",
+    "emptyStateSubtitle": "Crea una descripción de puesto en la barra lateral para empezar a analizar candidatos",
+    "noFilterResults": "Ningún candidato coincide con estos filtros",
+    "clearFilters": "Limpiar filtros",
+    "filterScore": "Puntuación",
+    "scoreHigh": "Alta (8-10)",
+    "scoreMid": "Media (5-7)",
+    "scoreLow": "Baja (1-4)",
+    "onlyPromising": "Solo prometedores",
+    "fileMustBePdf": "El archivo debe ser un PDF.",
+    "analyzeError": "No se pudo analizar el CV. Intenta de nuevo.",
+    "topMatch": "Top match",
+    "requirementsCoverage": "{percent}% de requisitos",
+    "seeMore": "Ver más",
+    "seeLess": "Ver menos",
+    "gridView": "Cuadrícula",
+    "listView": "Lista",
+    "selectAll": "Seleccionar todos",
+    "selectedCount": "{count} seleccionado | {count} seleccionados",
+    "markPromising": "Marcar prometedores",
+    "deleteSelected": "Eliminar seleccionados",
+    "cancelSelection": "Cancelar selección",
+    "exportCsv": "Exportar CSV",
+    "exportSelection": "Exportar selección",
+    "searchPlaceholder": "Buscar candidato por nombre, skill...",
+    "deleteSelectedTitle": "Eliminar {count} candidatos",
+    "deleteSelectedBody": "Esta acción no se puede deshacer. Se eliminarán los candidatos seleccionados y su marca de prometedor si la tenían.",
+    "meetsLabel": "Cumple",
+    "lacksLabel": "Falta",
+    "justificationLabel": "Justificación",
+    "markPromisingSingle": "Marcar como prometedor",
+    "unmarkPromising": "Quitar de prometedores",
+    "contactLabel": "Contacto"
+  },
+  "empty": {
+    "title": "Ingresa un CV para empezar",
+    "subtitle": "Arrastra un PDF aquí o haz clic para buscar el archivo",
+    "chooseFile": "Elegir archivo"
+  },
+  "modal": {
+    "editTitle": "Editar puesto",
+    "newTitle": "Nuevo puesto",
+    "titleLabel": "Título corto",
+    "titlePlaceholder": "Backend developer — España",
+    "descLabel": "Descripción completa",
+    "descPlaceholder": "Pega aquí los requisitos del puesto: tecnologías, experiencia, idiomas…",
+    "cancel": "Cancelar",
+    "saveChanges": "Guardar cambios",
+    "saveNew": "Guardar puesto"
+  },
+  "delete": {
+    "candidateTitle": "Eliminar a {name}",
+    "candidateBody": "Esta acción no se puede deshacer. El candidato se quitará del puesto y de tu lista de prometedores si estaba marcado ahí.",
+    "cancel": "Cancelar",
+    "confirm": "Eliminar"
+  }
+}

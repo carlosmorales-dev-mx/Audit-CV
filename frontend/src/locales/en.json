@@ -1,0 +1,78 @@
+{
+  "app": {
+    "name": "Audit CV",
+    "tagline": "your candidate radar ✦"
+  },
+  "nav": {
+    "newJob": "Job description",
+    "activeJobs": "Active jobs",
+    "promising": "Promising",
+    "noJobsYet": "No jobs yet 🌱",
+    "noPromisingYet": "No promising picks yet ⭐"
+  },
+  "panel": {
+    "candidatesAnalyzed": "candidates analyzed",
+    "candidateCount": "{count} candidate | {count} candidates",
+    "sortedByScore": "by score",
+    "noCandidates": "No candidates yet",
+    "filter": "Filter",
+    "analyzeCv": "Analyze CV",
+    "analyzing": "Analyzing CV…",
+    "analyzingNew": "Analyzing new CV…",
+    "emptyStateTitle": "No active job yet",
+    "emptyStateSubtitle": "Create a job description in the sidebar to start analyzing candidates",
+    "noFilterResults": "No candidates match these filters",
+    "clearFilters": "Clear filters",
+    "filterScore": "Score",
+    "scoreHigh": "High (8-10)",
+    "scoreMid": "Medium (5-7)",
+    "scoreLow": "Low (1-4)",
+    "onlyPromising": "Only promising",
+    "fileMustBePdf": "The file must be a PDF.",
+    "analyzeError": "Couldn't analyze the CV. Try again.",
+    "topMatch": "Top match",
+    "requirementsCoverage": "{percent}% of requirements",
+    "seeMore": "See more",
+    "seeLess": "See less",
+    "gridView": "Grid",
+    "listView": "List",
+    "selectAll": "Select all",
+    "selectedCount": "{count} selected | {count} selected",
+    "markPromising": "Mark promising",
+    "deleteSelected": "Delete selected",
+    "cancelSelection": "Cancel selection",
+    "exportCsv": "Export CSV",
+    "exportSelection": "Export selection",
+    "searchPlaceholder": "Search candidate by name, skill...",
+    "deleteSelectedTitle": "Delete {count} candidates",
+    "deleteSelectedBody": "This can't be undone. Selected candidates will be removed, along with their promising mark if they had one.",
+    "meetsLabel": "Meets",
+    "lacksLabel": "Lacks",
+    "justificationLabel": "Justification",
+    "markPromisingSingle": "Mark as promising",
+    "unmarkPromising": "Remove from promising",
+    "contactLabel": "Contact"
+  },
+  "empty": {
+    "title": "Add a CV to get started",
+    "subtitle": "Drag a PDF here or click to browse",
+    "chooseFile": "Choose file"
+  },
+  "modal": {
+    "editTitle": "Edit job",
+    "newTitle": "New job",
+    "titleLabel": "Short title",
+    "titlePlaceholder": "Backend developer — Spain",
+    "descLabel": "Full description",
+    "descPlaceholder": "Paste the job requirements here: technologies, experience, languages…",
+    "cancel": "Cancel",
+    "saveChanges": "Save changes",
+    "saveNew": "Save job"
+  },
+  "delete": {
+    "candidateTitle": "Delete {name}",
+    "candidateBody": "This can't be undone. The candidate will be removed from the job and from your promising list if they were starred there.",
+    "cancel": "Cancel",
+    "confirm": "Delete"
+  }
+}
