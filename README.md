@@ -1,10 +1,11 @@
 # Audit CV
 
-Analizador de CVs con IA — sube una descripción de puesto y un PDF, y recibe una puntuación, un porcentaje de cobertura de requisitos, y un desglose de habilidades cumplidas y faltantes. Bilingüe (ES/EN), persistente, y pensado como una herramienta real de screening para reclutadores.
+**[Español](./README.md)** | [English](./README.en.md)
+
+Analizador de CVs con IA para reclutadores: sube la descripción de un puesto y el PDF de un candidato, y obtén una puntuación, el porcentaje de cobertura de requisitos, y un desglose claro de qué habilidades cumple y cuáles le faltan.
 
 ![Vista de cuadrícula](./screenshots/vista-grid.png)
 ![Vista de lista](./screenshots/vista-lista.png)
-
 
 ## Contenido
 
@@ -18,13 +19,13 @@ Analizador de CVs con IA — sube una descripción de puesto y un PDF, y recibe 
 
 ## Funcionalidades
 
-- **Análisis con IA** — DeepSeek evalúa un CV contra una descripción de puesto: puntuación 1-10, % de cobertura de requisitos, habilidades detectadas y faltantes (con brecha de tiempo cuando aplica, ej. `FastAPI (-2 años)`), y una justificación. La puntuación y la cobertura están garantizadas por prompt para ser coherentes entre sí y con la lista de faltantes — nunca hay un motivo de penalización que no aparezca explícito en pantalla.
-- **Datos de contacto extraídos automáticamente** — correo, teléfono, y enlace principal (GitHub/LinkedIn/portafolio) se extraen del texto del CV por expresión regular, sin depender de la IA. Se muestran como enlaces clicables (`mailto:`, `tel:`, apertura en pestaña nueva) en el detalle de cada candidato.
-- **Bilingüe de punta a punta** — la interfaz y el contenido generado por la IA se guardan en español e inglés a la vez; cambiar de idioma es instantáneo, sin volver a llamar al modelo.
+- **Análisis con IA** — DeepSeek evalúa un CV contra una descripción de puesto y devuelve puntuación (1-10), % de cobertura de requisitos, habilidades detectadas y faltantes (con brecha de tiempo cuando aplica, ej. `FastAPI (-2 años)`), y una justificación. Puntuación y cobertura se generan garantizadas por prompt para ser coherentes entre sí: nunca hay un motivo de penalización que no aparezca explícito en pantalla.
+- **Extracción automática de contacto** — correo, teléfono y enlace principal (GitHub/LinkedIn/portafolio) se extraen del texto del CV por expresión regular, sin depender del modelo. Se muestran como enlaces clicables (`mailto:`, `tel:`, apertura en pestaña nueva) en el detalle de cada candidato.
+- **Bilingüe de punta a punta** — interfaz y contenido generado por la IA se guardan en español e inglés simultáneamente; cambiar de idioma es instantáneo y no vuelve a llamar al modelo.
 - **Persistencia real** — PostgreSQL guarda puestos y candidatos; nada se pierde al refrescar la página.
-- **Organización de candidatos** — vista de cuadrícula o de lista, filtros por puntuación, marcar como "prometedor" (visible entre puestos distintos), búsqueda global con atajo `Ctrl+K` / `Cmd+K`.
+- **Organización de candidatos** — vista de cuadrícula o de lista, filtros por puntuación, marcado como "prometedor" (visible entre distintos puestos), búsqueda global con atajo `Ctrl+K` / `Cmd+K`.
 - **Acciones en lote** — selección múltiple para marcar prometedores o eliminar varios candidatos a la vez.
-- **Exportar a CSV** — de la vista filtrada, de una selección, o de todos los favoritos (desde la barra lateral). Incluye nombre, correo, teléfono, enlace, puntuación, cobertura, y habilidades detectadas/faltantes.
+- **Exportación a CSV** — desde la vista filtrada, una selección, o todos los favoritos (desde la barra lateral). Incluye nombre, correo, teléfono, enlace, puntuación, cobertura, y habilidades detectadas/faltantes.
 - **Responsive** — sidebar tipo drawer en pantallas móviles.
 - **Contenerizado** — todo el stack (base de datos, backend, frontend) corre en Podman con un solo comando.
 
@@ -53,17 +54,17 @@ Analizador de CVs con IA — sube una descripción de puesto y un PDF, y recibe 
 ## Arquitectura
 
 ```
-┌─────────────┐      /api/*       ┌─────────────┐      SQL      ┌─────────────┐
-│   Frontend  │ ────────────────► │   Backend   │ ─────────────► │  PostgreSQL │
-│ Vue + Nginx │ ◄──────────────── │   FastAPI   │ ◄───────────── │             │
-└─────────────┘     JSON          └──────┬──────┘                └─────────────┘
-   :5173 → :80                           │
-                                          │ HTTPS
-                                          ▼
-                                  ┌───────────────┐
-                                  │  DeepSeek API │
-                                  │  (LangChain)  │
-                                  └───────────────┘
+┌─────────────┐     /api/*      ┌─────────────┐      SQL      ┌─────────────┐
+│   Frontend  │ ───────────────►│   Backend   │───────────────►│  PostgreSQL │
+│ Vue + Nginx │◄────────────────│   FastAPI   │◄────────────────│             │
+└─────────────┘       JSON      └──────┬──────┘                └─────────────┘
+   :5173 → :80                         │
+                                        │ HTTPS
+                                        ▼
+                                ┌───────────────┐
+                                │  DeepSeek API │
+                                │  (LangChain)  │
+                                └───────────────┘
 ```
 
 En producción, Nginx sirve los archivos estáticos del build de Vue y reenvía cualquier ruta `/api/*` al contenedor del backend (`http://backend:8000`) por nombre de servicio dentro de la red interna de Podman.
@@ -118,20 +119,21 @@ make frontend
 ```
 CV_ANALYTICS/
 ├── backend/
-│   ├── api/routes.py         Endpoints REST
-│   ├── core/                 Lógica de análisis, prompts, lectura de PDF, extracción de contacto (regex)
-│   ├── models/                Schemas de Pydantic
-│   ├── db_models.py            Modelos de SQLAlchemy
-│   ├── database.py              Conexión a PostgreSQL
+│   ├── api/
+│   │   └── routes.py       # Endpoints REST
+│   ├── core/                # Lógica de análisis, prompts, lectura de PDF, extracción de contacto (regex)
+│   ├── models/               # Schemas de Pydantic
+│   ├── db_models.py         # Modelos de SQLAlchemy
+│   ├── database.py          # Conexión a PostgreSQL
 │   ├── Dockerfile
 │   └── entrypoint.sh
 ├── frontend/
 │   ├── src/
-│   │   ├── components/        Componentes Vue
-│   │   ├── stores/              Pinia (estado global)
-│   │   ├── views/                 Vistas de la app
-│   │   ├── locales/                Diccionarios ES/EN
-│   │   └── utils/                   Formato y exportación CSV
+│   │   ├── components/      # Componentes Vue
+│   │   ├── stores/          # Pinia (estado global)
+│   │   ├── views/           # Vistas de la app
+│   │   ├── locales/         # Diccionarios ES/EN
+│   │   └── utils/           # Formato y exportación CSV
 │   ├── Dockerfile
 │   └── nginx.conf
 ├── podman-compose.yml
